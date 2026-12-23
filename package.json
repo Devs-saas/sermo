@@ -9,7 +9,8 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "check": "bun run lint && bun run typecheck && bun run test",
+    "check:docs": "bun scripts/check-docs.mjs",
+    "check": "bun run check:docs && bun run lint && bun run typecheck && bun run test",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -75,7 +75,7 @@ bun run build
 bun run test
 ```
 
-#### Lint, tipos e testes de uma vez:
+#### Documentação, lint, tipos e testes de uma vez:
 
 ```bash
 bun run check
