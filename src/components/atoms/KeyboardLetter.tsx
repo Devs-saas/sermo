@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import type { ColorState } from "../../core/types";
+import { keyColors } from "../colors";
 
 type Props = {
     letter: string
@@ -74,14 +75,7 @@ export function KeyboardLetter({ letter, onKeyPress, colorState }: Props) {
             ref={buttonRef}
             onClick={handleClick}
             className={clsx(`
-                ${colorState === "right" ? "bg-(--brand-selected-green)" : ""}
-                ${colorState === "wrong-placed" ? "bg-(--brand-selected-yellow)" : ""}
-                ${colorState === "wrong" ? "bg-(--brand-selected-red)" : ""}
-                bg-(--brand-dark)
-                ${colorState === "right" ? "text-(--brand-dark)" : ""}
-                ${colorState === "wrong-placed" ? "text-(--brand-dark)" : ""}
-                ${colorState === "wrong" ? "text-(--brand-dark)" : ""}
-                text-(--brand-cream)
+                ${keyColors[colorState ?? "neutral"]}
                 rounded-lg
                 font-extrabold
                 flex items-center justify-center

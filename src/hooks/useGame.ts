@@ -1,17 +1,12 @@
 import { useRef, useState, useCallback, useMemo, useEffect } from "react"
+import { MAX_ATTEMPTS } from "../core/constants"
 import { GameEngine } from "../core/gameEngine"
 import { Dictionary } from "../core/dictionary"
 import type { GuessResult, GameStatus } from "../core/types"
-import { saveGame, loadGame, getDateKey, getTodayKey, saveGameStatistics } from "../utils/storage"
+import { saveGame, loadGame, getDateKey, saveGameStatistics } from "../utils/storage"
 import { getDailyAnswer } from "../utils/getDailyAnswer"
 
-type UseGameOptions = {
-  maxAttempts?: number
-}
-
-export function useGame({
-  maxAttempts = 8,
-}: UseGameOptions) {
+export function useGame() {
 
   const dictionary = useMemo(() => new Dictionary(), [])
   const gameKeyRef = useRef<string>(null)
@@ -20,7 +15,7 @@ export function useGame({
 
   const [guesses, setGuesses] = useState<GuessResult[]>([])
   const [status, setStatus] = useState<GameStatus>("playing")
-  const [remainingAttempts, setRemainingAttempts] = useState(maxAttempts)
+  const [remainingAttempts, setRemainingAttempts] = useState(MAX_ATTEMPTS)
   const [error, setError] = useState<string | null>(null)
   const [secret, setSecret] = useState<string | null>(null)
 
@@ -43,7 +38,7 @@ export function useGame({
 
     if (existing) {
       gameKeyRef.current = todayKey
-      engineRef.current = new GameEngine(existing.secret, dictionary, maxAttempts)
+      engineRef.current = new GameEngine(existing.secret, dictionary)
       existing.attempts.forEach(g => {
         engineRef.current?.submitGuess(g.guess)
       })
@@ -53,12 +48,12 @@ export function useGame({
     } else {
       gameKeyRef.current = todayKey
       const scrt = getDailyAnswer(dictionary.getAnswersSet())
-      engineRef.current = new GameEngine(scrt, dictionary, maxAttempts)
+      engineRef.current = new GameEngine(scrt, dictionary)
 
       secretRef.current = scrt
       syncState()
     }
-  }, [dictionary, maxAttempts, syncState])
+  }, [dictionary, syncState])
 
   const submitGuess = useCallback(
     (guess: string) => {
@@ -68,7 +63,7 @@ export function useGame({
         engineRef.current?.submitGuess(guess)
         syncState()
 
-        saveGame(gameKeyRef.current??getTodayKey(),{
+        saveGame(gameKeyRef.current??getDateKey(new Date()),{
           date: new Date().toISOString(),
           secret: secretRef.current??"",
           attempts: engineRef.current?.getGuesses()??[],
@@ -96,21 +91,12 @@ export function useGame({
     [syncState]
   )
 
-  const resetGame = useCallback(() => {
-    engineRef.current = new GameEngine(secretRef.current??"", dictionary, maxAttempts)
-    setGuesses([])
-    setStatus("playing")
-    setRemainingAttempts(maxAttempts)
-    setError(null)
-  }, [secretRef, dictionary, maxAttempts])
-
   return {
     guesses,
     status,
     remainingAttempts,
     submitGuess,
     error,
-    resetGame,
     isFinished: status !== "playing",
     secret,
   }

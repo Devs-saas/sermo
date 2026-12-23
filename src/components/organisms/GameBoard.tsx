@@ -6,10 +6,10 @@ import { Keyboard } from "./Keyboard";
 import { useCallback, useState, useRef } from "react";
 import { ResultModal } from "../molecules/ResultModal";
 import type { ColorState } from "../../core/types";
+import { MAX_ATTEMPTS, WORD_LENGTH } from "../../core/constants";
 
 export function GameBoard() {
-  const maxAttempts = 8
-  const gameHook = useGame({ maxAttempts })
+  const gameHook = useGame()
   const [resultOpen, setResultOpen] = useState(true)
   const wordInputRef = useRef<{ handleKey: (key: string) => void }>(null)
   const [keyboardColors, setKeyboardColors] = useState<Record<string, ColorState>>({})
@@ -24,12 +24,12 @@ export function GameBoard() {
         <GuessRow key={i} guess={g} updateKeyboardColors={updateKeyboardColors} />
       ))}
       
-      {!gameHook.isFinished && <WordInput ref={wordInputRef} wordLength={5} onSubmit={gameHook.submitGuess} error={gameHook.error} />}
+      {!gameHook.isFinished && <WordInput ref={wordInputRef} wordLength={WORD_LENGTH} onSubmit={gameHook.submitGuess} error={gameHook.error} />}
 
       {Array.from({ length: gameHook.remainingAttempts - (gameHook.status === "playing" ? 1 : 0) }).map((_, i) => (
         <div key={i} className="flex w-full items-center justify-center opacity-60">
           <div className="flex gap-1 w-full">
-            {Array.from({ length: 5 }).map((_, j) => (
+            {Array.from({ length: WORD_LENGTH }).map((_, j) => (
               <LetterBox key={j} letter="" />
             ))}
           </div>
@@ -38,7 +38,7 @@ export function GameBoard() {
 
       {(gameHook.isFinished && resultOpen) && (
         <ResultModal
-          maxAttempts={maxAttempts}
+          maxAttempts={MAX_ATTEMPTS}
           nAttempts={gameHook.guesses.length}
           isWinner={gameHook.status === "won"}
           answer={gameHook.secret || "?????"}
