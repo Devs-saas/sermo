@@ -72,7 +72,13 @@ bun run build
 #### Para rodar:
 
 ```bash
-bunx vitest
+bun run test
+```
+
+#### Lint, tipos e testes de uma vez:
+
+```bash
+bun run check
 ```
 
 ## 💚 Obrigado

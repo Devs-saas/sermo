@@ -3,7 +3,7 @@ import { WordInput } from "../molecules/WordInput"
 import { LetterBox } from "../atoms/LetterBox"
 import { useGame } from "../../hooks/useGame"
 import { Keyboard } from "./Keyboard";
-import { useState, useRef } from "react";
+import { useCallback, useState, useRef } from "react";
 import { ResultModal } from "../molecules/ResultModal";
 import type { ColorState } from "../../core/types";
 
@@ -14,9 +14,9 @@ export function GameBoard() {
   const wordInputRef = useRef<{ handleKey: (key: string) => void }>(null)
   const [keyboardColors, setKeyboardColors] = useState<Record<string, ColorState>>({})
 
-  const updateKeyboardColors = (key: string, color: ColorState) => {
+  const updateKeyboardColors = useCallback((key: string, color: ColorState) => {
     setKeyboardColors(prev => ({ ...prev, [key]: color }))
-  }
+  }, [])
 
   return (
     <div className="flex flex-col w-[60vw] mx-auto md:max-w-lg gap-2 pb-46 lg:pb-50">

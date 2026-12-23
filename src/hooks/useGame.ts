@@ -16,19 +16,27 @@ export function useGame({
   const dictionary = useMemo(() => new Dictionary(), [])
   const gameKeyRef = useRef<string>(null)
   const engineRef = useRef<GameEngine>(null)
-  const gameDateRef = useRef<string>(null)
   const secretRef = useRef<string>(null)
 
   const [guesses, setGuesses] = useState<GuessResult[]>([])
   const [status, setStatus] = useState<GameStatus>("playing")
   const [remainingAttempts, setRemainingAttempts] = useState(maxAttempts)
   const [error, setError] = useState<string | null>(null)
+  const [secret, setSecret] = useState<string | null>(null)
 
+  const syncState = useCallback(() => {
+    const engine = engineRef.current
+    if (engine) {
+      setGuesses(engine.getGuesses())
+      setStatus(engine.getStatus())
+      setSecret(engine.getStatus() === "playing" ? null : engine.getSecret())
+      setRemainingAttempts(engine.getRemainingAttempts())
+    }
+  }, [])
 
   useEffect(() => {
     console.log("Initializing game...")
     const today = new Date()
-    gameDateRef.current = today.toISOString();
     const todayKey = getDateKey(today)
 
     const existing = loadGame(todayKey)
@@ -41,9 +49,6 @@ export function useGame({
       })
 
       secretRef.current = existing.secret
-      setStatus(existing.status)
-      setGuesses(existing.attempts)
-      setRemainingAttempts(engineRef.current.getRemainingAttempts())
       syncState()
     } else {
       gameKeyRef.current = todayKey
@@ -53,16 +58,7 @@ export function useGame({
       secretRef.current = scrt
       syncState()
     }
-  }, [])
-
-  const syncState = useCallback(() => {
-    const engine = engineRef.current
-    if (engine) {
-      setGuesses(engine.getGuesses())
-      setStatus(engine.getStatus())
-      setRemainingAttempts(engine.getRemainingAttempts())
-    }
-  }, [])
+  }, [dictionary, maxAttempts, syncState])
 
   const submitGuess = useCallback(
     (guess: string) => {
@@ -97,7 +93,7 @@ export function useGame({
         setTimeout(() => setError(null), 900)
       }
     },
-    [status, syncState]
+    [syncState]
   )
 
   const resetGame = useCallback(() => {
@@ -106,7 +102,7 @@ export function useGame({
     setStatus("playing")
     setRemainingAttempts(maxAttempts)
     setError(null)
-  }, [secretRef, dictionary, maxAttempts, status])
+  }, [secretRef, dictionary, maxAttempts])
 
   return {
     guesses,
@@ -116,6 +112,6 @@ export function useGame({
     error,
     resetGame,
     isFinished: status !== "playing",
-    secret: status === "playing" ? null : secretRef.current,
+    secret,
   }
 }

@@ -60,7 +60,7 @@ Jogue também: ${origin}`
       const text = formatShareText(playerStats)
       const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`
       window.location.href = url
-    } catch (e) {
+    } catch {
       setShareStatus("error")
     }
   }
@@ -89,7 +89,7 @@ Jogue também: ${origin}`
       const text = formatShareText(playerStats)
       await navigator.clipboard.writeText(text)
       setShareStatus("copied")
-    } catch (error) {
+    } catch {
       setShareStatus("error")
     }
   }

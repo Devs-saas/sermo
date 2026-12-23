@@ -1,15 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { HelpModal } from "../molecules/HelpModal";
 import { IconButton } from "../atoms/IconButton";
 
 export function HeaderComponent() {
-  const [helpModalOpen, setHelpModalOpen] = useState(false);
-
-  useEffect(() => {
-    if (localStorage.length === 0) {
-      setHelpModalOpen(true);
-    }
-  }, [])
+  const [helpModalOpen, setHelpModalOpen] = useState(() => localStorage.length === 0); // abre a ajuda na primeira visita
 
   return (
     <>

@@ -21,9 +21,15 @@ export const WordInput = forwardRef<WordInputHandle, Props>(
 
   const [invalid, setInvalid] = useState(false)
 
+  const [lastError, setLastError] = useState(error)
+
+  if (error !== lastError) {
+    setLastError(error)
+    if (error) setInvalid(true)
+  }
+
   useEffect(() => {
     if (error) {
-      setInvalid(true)
       setTimeout(() => setInvalid(false), 600)
     }
   }, [error])
