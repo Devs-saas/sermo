@@ -116,7 +116,7 @@ export const WordInput = forwardRef<WordInputHandle, Props>(
   }, [handleKeyDown])
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div data-testid="current-guess" className="relative" ref={containerRef}>
       <div className="flex gap-1 select-none">
         {Array.from({ length: wordLength }).map((_, i) => (
           <div

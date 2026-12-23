@@ -67,7 +67,8 @@ bun run build
 ## 📋 Testes
 
 #### O projeto utiliza:
-- Vitest
+- Vitest, para as regras do jogo
+- Playwright, para usar o site no navegador como um jogador, em tela de computador e de celular
 
 #### Para rodar:
 
@@ -75,11 +76,20 @@ bun run build
 bun run test
 ```
 
+#### Para rodar os testes do site no navegador:
+
+```bash
+bunx playwright install chromium # só na primeira vez
+bun run test:e2e
+```
+
 #### Documentação, lint, tipos e testes de uma vez:
 
 ```bash
 bun run check
 ```
+
+Tudo isso roda no GitHub Actions a cada pull request e a cada mudança na `main`.
 
 ## 💚 Obrigado
 
