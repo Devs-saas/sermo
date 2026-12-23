@@ -39,9 +39,7 @@ export function useGame() {
     if (existing) {
       gameKeyRef.current = todayKey
       engineRef.current = new GameEngine(existing.secret, dictionary)
-      existing.attempts.forEach(g => {
-        engineRef.current?.submitGuess(g.guess)
-      })
+      engineRef.current.restoreGuesses(existing.attempts.map(g => g.guess))
 
       secretRef.current = existing.secret
       syncState()
