@@ -53,6 +53,7 @@ export function Modal(props: ModalProps) {
       ref={modalDivRef}
     >
       <div 
+        data-testid="modal-backdrop"
         className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${isClosing ? 'opacity-0' : 'opacity-100'}`}
         onClick={handleClose}
       />

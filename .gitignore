@@ -45,4 +45,8 @@ sketch
 # Dist
 dist
 
+# Playwright
+playwright-report
+test-results
+
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,dotenv,react,vercel

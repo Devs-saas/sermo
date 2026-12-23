@@ -27,7 +27,7 @@ export function GameBoard() {
       {!gameHook.isFinished && <WordInput ref={wordInputRef} wordLength={WORD_LENGTH} onSubmit={gameHook.submitGuess} error={gameHook.error} />}
 
       {Array.from({ length: gameHook.remainingAttempts - (gameHook.status === "playing" ? 1 : 0) }).map((_, i) => (
-        <div key={i} className="flex w-full items-center justify-center opacity-60">
+        <div key={i} data-testid="empty-guess" className="flex w-full items-center justify-center opacity-60">
           <div className="flex gap-1 w-full">
             {Array.from({ length: WORD_LENGTH }).map((_, j) => (
               <LetterBox key={j} letter="" />

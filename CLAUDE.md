@@ -10,6 +10,7 @@ Stack: React 19, TypeScript, Vite, Tailwind 4, Vitest. Use Bun, não npm.
 - `bun run dev`
 - `bun run check`: lint, tipos, testes e referências da documentação. Rode antes de concluir.
 - `bunx vitest run src/core/gameEngine.test.ts`: um arquivo de teste só
+- `bun run test:e2e`: testes do site no navegador, em `e2e/`. Na primeira vez, rode `bunx playwright install chromium`.
 - `bun run build`
 
 ## Estrutura
@@ -29,4 +30,5 @@ Para módulos, fluxo de uma jogada e decisões: `docs/ARCHITECTURE.md`.
 - Limites do jogo vêm de `src/core/constants.ts`; não escreva 5 ou 8 direto no código.
 - Valores de cor ficam em `:root`, no `src/index.css`; classes por estado, em `src/components/colors.ts`.
 - Textos da interface em português.
-- Não há testes de componentes: confira mudanças visuais no navegador, em tela larga e de celular.
+- Os testes de `e2e/` cobrem o funcionamento, não a aparência: confira mudanças visuais no navegador, em tela larga e de celular.
+- Os `data-testid` dos componentes são usados pelos testes de `e2e/`.

@@ -34,6 +34,7 @@ export function LetterBox({ colorStateProp="neutral", letter, active, className,
 
   return (
     <div
+      data-testid="letter"
       className={clsx(
         `
         aspect-square flex-1 flex text-(--brand-ink) items-center justify-center font-bold text-2xl ${letterColors[colorState]}

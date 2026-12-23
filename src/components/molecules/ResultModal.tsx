@@ -135,6 +135,7 @@ export function ResultModal(props: ResultModalProps) {
       <div className="flex flex-col items-center mt-4">
         <div className="flex gap-2">
           <button
+            data-testid="share-whatsapp"
             onClick={shareWhatsApp}
             className="flex items-center lg:flex-auto gap-2 px-4 py-2 bg-[#25D366] text-white rounded-md font-semibold shadow-sm hover:brightness-95 transition"
           >
@@ -142,6 +143,7 @@ export function ResultModal(props: ResultModalProps) {
           </button>
 
           <button
+            data-testid="share-linkedin"
             onClick={shareLinkedIn}
             className="flex items-center lg:flex-auto gap-2 px-4 py-2 bg-[#0A66C2] text-white rounded-md font-semibold shadow-sm hover:brightness-95 transition"
           >
@@ -149,6 +151,7 @@ export function ResultModal(props: ResultModalProps) {
           </button>
 
           <button
+            data-testid="share-copy"
             onClick={copyToClipboard}
             className="flex items-center lg:flex-auto gap-2 px-4 py-2 bg-(--brand-cream) text-(--brand-dark) rounded-md font-semibold shadow-sm hover:brightness-95 transition"
           >

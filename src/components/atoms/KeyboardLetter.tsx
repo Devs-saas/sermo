@@ -73,6 +73,7 @@ export function KeyboardLetter({ letter, onKeyPress, colorState }: Props) {
     return (
         <button
             ref={buttonRef}
+            data-testid={`key-${letter.toLowerCase()}`}
             onClick={handleClick}
             className={clsx(`
                 ${keyColors[colorState ?? "neutral"]}

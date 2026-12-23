@@ -29,6 +29,12 @@ Na interface, `src/components/organisms/GameBoard.tsx` monta a tela do jogo e `s
 
 As cores que o jogador marca ao clicar nas letras são anotações: vivem no estado de `LetterBox` e `GameBoard`, não vão para o `GameEngine` e se perdem ao recarregar.
 
+## Testes
+
+- `src/**/*.test.ts`: regras e persistência, com Vitest.
+- `e2e/`: o site no navegador, com Playwright, sobre o build de produção. `e2e/fixtures.ts` fixa a data, então a resposta é conhecida, e bloqueia a internet.
+- `.github/workflows/ci.yml` roda os dois em cada pull request e na `main`.
+
 ## Decisões
 
 - **Sem servidor.** A resposta é calculada no navegador e a lista vai no bundle, então pode ser descoberta por quem procurar. Em troca, não há custo nem login.
