@@ -29,6 +29,15 @@ export class GameEngine {
       throw new Error("Palavra inválida")
     }
 
+    return this.applyGuess(normalized)
+  }
+
+  /** Refaz uma partida salva. Não consulta o dicionário, que pode ter mudado desde então. */
+  restoreGuesses(guesses: string[]): void {
+    guesses.forEach(guess => this.applyGuess(guess.toUpperCase()))
+  }
+
+  private applyGuess(normalized: string): GuessResult {
     // avalia o chute e devolve o feedback
     const feedback = evaluateGuess(this.secret, normalized)
 

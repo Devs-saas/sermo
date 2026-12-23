@@ -47,6 +47,17 @@ describe("storage", () => {
     })
   })
 
+  it("does not count a first loss as a winning streak", () => {
+    saveGameStatistics(finishedGame("lost", 8))
+    expect(loadStatistics()).toEqual({
+      nGamesPlayed: 1,
+      nGamesWon: 0,
+      playedGameAttempts: [0, 0, 0, 0, 0, 0, 0, 0, 1],
+      actualVictorySequence: 0,
+      bestVictorySequence: 0,
+    })
+  })
+
   it("counts wins by number of attempts and losses in the last slot", () => {
     saveGameStatistics(finishedGame("won", 3))
     saveGameStatistics(finishedGame("won", 8))
