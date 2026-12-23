@@ -3,7 +3,8 @@ import { Modal, type ModalProps } from "../atoms/Modal";
 import { StatsHistogram } from "../atoms/StatsHistogram";
 import { usePlayerStatistics } from "../../hooks/usePlayerStatistics";
 import { FaWhatsapp, FaLinkedin, FaRegCopy  } from "react-icons/fa"
-import type { PlayerStatistics } from "../../core/types";
+import { LOSS_INDEX } from "../../core/statistics";
+import { formatShareText } from "../../utils/shareText";
 
 type ResultModalProps = {
   maxAttempts: number,
@@ -21,53 +22,23 @@ export function ResultModal(props: ResultModalProps) {
 
   const [shareStatus, setShareStatus] = useState<'idle'|'copied'|'error'>('idle');
 
-  const formatShareText = (stats: PlayerStatistics) => {
-    const {
-      nGamesPlayed,
-      nGamesWon,
-      actualVictorySequence,
-      bestVictorySequence
-    } = stats
-
-    const winRate =
-      nGamesPlayed > 0
-        ? Math.round((nGamesWon / nGamesPlayed) * 100)
-        : 0
-
-    const resultLine = isWinner
-      ? `\u{1F7E2} Vitória em ${nAttempts}/8`
-      : `\u{1F534} Não foi dessa vez`
-
-    const origin = typeof window !== "undefined"
-        ? window.location.origin
-        : ""
-
-return (
-`\u{1F4CD} O SERMO de hoje ta feito!!!
-
-${resultLine}
-
-\u{1F4CA} ${winRate}% de vitórias
-\u{1F525} Sequência atual: ${actualVictorySequence}
-\u{1F3C6} Melhor sequência: ${bestVictorySequence}
-
-Jogue também: ${origin}`
-)
-  }
+  const shareText = () => formatShareText({
+    isWinner, nAttempts, maxAttempts, stats: playerStats, origin: window.location.origin
+  })
 
   const shareWhatsApp = () => {
     try {
-      const text = formatShareText(playerStats)
+      const text = shareText()
       const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`
       window.location.href = url
-    } catch (e) {
+    } catch {
       setShareStatus("error")
     }
   }
 
   const shareLinkedIn = async () => {
     try {
-      const text = formatShareText(playerStats)
+      const text = shareText()
       const origin = window.location.origin
 
       if (navigator.share) {
@@ -86,10 +57,10 @@ Jogue também: ${origin}`
   
   const copyToClipboard = async () => {
     try {
-      const text = formatShareText(playerStats)
+      const text = shareText()
       await navigator.clipboard.writeText(text)
       setShareStatus("copied")
-    } catch (error) {
+    } catch {
       setShareStatus("error")
     }
   }
@@ -157,7 +128,7 @@ Jogue também: ${origin}`
         <StatsHistogram
           label="💀"
           max={playerStats.nGamesPlayed}
-          value={playerStats.playedGameAttempts[8]}
+          value={playerStats.playedGameAttempts[LOSS_INDEX]}
         />
       </div>
       

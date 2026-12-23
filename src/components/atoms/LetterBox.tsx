@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import clsx from "clsx"
 import type { ColorState } from "../../core/types"
-import { colorStates } from "../../core/consts"
+import { letterColors } from "../colors"
 
 type Props = {
   letter: string
@@ -36,7 +36,7 @@ export function LetterBox({ colorStateProp="neutral", letter, active, className,
     <div
       className={clsx(
         `
-        aspect-square flex-1 flex text-[#222222] items-center justify-center font-bold text-2xl ${colorStates[colorState]}
+        aspect-square flex-1 flex text-(--brand-ink) items-center justify-center font-bold text-2xl ${letterColors[colorState]}
         uppercase ${active ? "border-black border-4" : ""} select-none
         ${invalid ? "ring-2 ring-[#ff0000a9]" : ""}
       `, className
