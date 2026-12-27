@@ -1,6 +1,7 @@
 import { Modal, type ModalProps } from "../atoms/Modal"
 import { LetterBox } from "../atoms/LetterBox";
 import { CounterBox } from "../atoms/CounterBox";
+import { MAX_ATTEMPTS } from "../../core/constants";
 
 type HelpModalProps = {
   onClose: () => void;
@@ -14,7 +15,7 @@ export function HelpModal(props: HelpModalProps) {
     <div className="text-left text-[var(--brand-cream)] max-w-[60ch] mx-auto space-y-4 sm:space-y-5">
       <p>
         Todo dia tem uma nova palavra secreta esperando por você.
-        Seu desafio é descobrir qual é ela em até <strong>8 tentativas</strong>.
+        Seu desafio é descobrir qual é ela em até <strong>{MAX_ATTEMPTS} tentativas</strong>.
       </p>
 
       <div className="space-y-2">

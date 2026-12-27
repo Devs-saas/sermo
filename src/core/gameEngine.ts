@@ -1,3 +1,4 @@
+import { MAX_ATTEMPTS } from "./constants"
 import { evaluateGuess } from "./evaluateGuess"
 import { Dictionary } from "./dictionary"
 import type { GuessResult, GameStatus } from "./types"
@@ -9,7 +10,7 @@ export class GameEngine {
   private guesses: GuessResult[] = []
   private status: GameStatus = "playing"
 
-  constructor(secret: string, dictionary: Dictionary, maxAttempts = 8) {
+  constructor(secret: string, dictionary: Dictionary, maxAttempts = MAX_ATTEMPTS) {
     this.secret = secret.toUpperCase()
     this.dictionary = dictionary
     this.maxAttempts = maxAttempts
