@@ -76,6 +76,25 @@ describe("GameEngine", () => {
     expect(engine.getRemainingAttempts()).toBe(2)
   })
 
+  it("should restore saved guesses even if the word left the dictionary", () => {
+    const engine = new GameEngine("BANCO", dictionary, 3)
+
+    engine.restoreGuesses(["XXXXX", "TERMO"])
+
+    expect(engine.getGuesses().map(g => g.guess)).toEqual(["XXXXX", "TERMO"])
+    expect(engine.getStatus()).toBe("playing")
+    expect(engine.getRemainingAttempts()).toBe(1)
+  })
+
+  it("should restore a finished game as finished", () => {
+    const engine = new GameEngine("BANCO", dictionary)
+
+    engine.restoreGuesses(["TERMO", "BANCO"])
+
+    expect(engine.getStatus()).toBe("won")
+    expect(() => engine.submitGuess("TERMO")).toThrow("Game is already finished")
+  })
+
   it("getGuesses should return a copy, not internal reference", () => {
     const engine = new GameEngine("BANCO", dictionary)
 

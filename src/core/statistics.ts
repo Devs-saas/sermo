@@ -27,8 +27,7 @@ export function addFinishedGame(previous: PlayerStatistics | null, game: Persist
   const playedGameAttempts = [...(old.playedGameAttempts ?? emptyHistogram())]
   playedGameAttempts[won ? game.attempts.length - 1 : LOSS_INDEX] += 1
 
-  // na primeira partida a sequência começa em 1 mesmo com derrota
-  const actualVictorySequence = won || !previous ? old.actualVictorySequence + 1 : 0
+  const actualVictorySequence = won ? old.actualVictorySequence + 1 : 0
 
   return {
     nGamesPlayed: old.nGamesPlayed + 1,

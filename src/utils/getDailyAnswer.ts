@@ -1,31 +1,15 @@
+const MS_PER_DAY = 1000 * 60 * 60 * 24
+
 export function getDailyAnswer(
   answers: Set<string>
 ): string {
   const today = new Date()
-  const startDate = new Date(2024, 0, 1)
 
-  const todayMidnight = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
-  )
-
-  const startMidnight = new Date(
-    startDate.getFullYear(),
-    startDate.getMonth(),
-    startDate.getDate()
-  )
-
-  const diffInMs =
-    todayMidnight.getTime() - startMidnight.getTime()
-
-  const dayIndex = Math.floor(
-    diffInMs / (1000 * 60 * 60 * 24)
-  )
+  // Data local lida como UTC: todo dia tem 24 horas, mesmo onde há horário de verão.
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  const dayIndex = (todayUtc - Date.UTC(2024, 0, 1)) / MS_PER_DAY
 
   const answersArray = Array.from(answers)
 
-  const index = dayIndex % answersArray.length
-
-  return answersArray[index]
+  return answersArray[dayIndex % answersArray.length]
 }

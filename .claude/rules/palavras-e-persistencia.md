@@ -15,5 +15,5 @@ paths:
 - Os JSON guardam acentos. `Dictionary` compara sem acento e em maiúsculas; o jogador digita só de A a Z.
 - Chaves do `localStorage`: `game-AAAA-MM-DD` (data local, `PersistedGame`) e `stats` (`PlayerStatistics`). Não há versão de formato: aceite dados antigos.
 - `playedGameAttempts` tem 9 posições: vitórias em 1 a 8 tentativas e, na última (`LOSS_INDEX`), derrotas.
-- Ao recarregar, `useGame` reenvia os chutes salvos ao `GameEngine`. O `status` e o `feedback` salvos não são lidos.
+- Ao recarregar, `useGame` refaz a partida com `GameEngine.restoreGuesses`, que não consulta o dicionário. O `status` e o `feedback` salvos não são lidos.
 - `HeaderComponent` abre a ajuda quando o `localStorage` está vazio. Gravar qualquer chave na abertura impede isso.
